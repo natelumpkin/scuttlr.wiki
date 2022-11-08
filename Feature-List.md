@@ -6,7 +6,6 @@
 - Posts are displayed in a single feed on home page in chronological order
 - Ability to edit your own posts
 - Ability to delete a post
-
 - (Stretch?) User posts are displayed on a user page
 
 ## Comments (Full CRUD)
@@ -28,6 +27,4 @@
 - You can like a post
 - You can remove a like from a post
 - The heart turns red when it's liked and becomes clear when it's unliked
-- A tooltip displays above the heart that says liked
-
 - (Stretch?) A liked posts button on profile leads to a feed of liked posts

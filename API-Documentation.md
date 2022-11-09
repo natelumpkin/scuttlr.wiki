@@ -245,14 +245,14 @@ Returns all the posts.
         {
           "id": 1,
           "userId": 1,
-          "contentType": "text",
+          "postType": "text",
           "title": "Superbowl Ads",
           "text": "They get worse every year.",
           "notes": 12 (aggregate data query),
           "Media": [
             {
                "id": 1,
-               "contentType": "video",
+               "mediaType": "video",
                "mediaUrl": "https://open.appacademy.io/learn/flask-with-react"
             }
           ],
@@ -289,14 +289,14 @@ Returns all the posts by followed users.
         {
           "id": 1,
           "userId": 1,
-          "contentType": "text",
+          "postType": "text",
           "title": "Superbowl Ads",
           "text": "They get worse every year.",
           "notes": 12 (aggregate data query),
           "Media": [
             {
                "id": 1,
-               "contentType": "video",
+               "mediaType": "video",
                "mediaUrl": "https://open.appacademy.io/learn/flask-with-react"
             }
           ],
@@ -333,14 +333,14 @@ Returns all the posts owned (created) by the current user.
         {
           "id": 1,
           "userId": 1,
-          "contentType": "text",
+          "postType": "text",
           "title": "Superbowl Ads",
           "text": "They get worse every year.",
           "notes": 12 (aggregate data query),
           "Media": [
             {
                "id": 1,
-               "contentType": "video",
+               "mediaType": "video",
                "mediaUrl": "https://open.appacademy.io/learn/flask-with-react"
             }
           ],

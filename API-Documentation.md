@@ -1,4 +1,4 @@
-## API Documentation
+# API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
 

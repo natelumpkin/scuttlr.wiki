@@ -2,11 +2,11 @@
 
 ## Posts (full CRUD)
 
+- User posts are displayed on a user page
 - Ability to create a post with text, video, or audio
 - Posts are displayed in a single feed on home page in chronological order
 - Ability to edit your own posts
 - Ability to delete a post
-- (Stretch?) User posts are displayed on a user page
 
 ## Comments (Full CRUD)
 

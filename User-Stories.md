@@ -43,9 +43,18 @@
 ### Create Posts
 
 * As a logged in user, I want to be able to post new posts.
-  * When I'm on the `/new` page:
-    * Select post type.
-    * I can write and submit a new post.
+  * On the '/feed', '/home', or '/user/:userId' page, a create bar is displayed underneath the navbar
+  * The create bar includes buttons for Text, Quote, Image, or Video
+  * Clicking a button brings me to '/new/:contentType' in a modal form to create a new Post
+  * When I'm on the `/new/:contentType` page:
+    * A different form is displayed depending on the content type
+    * I can write and submit a new post
+      * So that I can share my thoughts and memes with my friends.
+  * A pen button is displayed on the navbar at all times
+  * Clicking the button brings me to '/new' in a modal form to select the content type of the new Post
+    * When I'm on the `/new/:contentType` page:
+      * A different form is displayed depending on the content type
+      * I can write and submit a new post
       * So that I can share my thoughts and memes with my friends.
 
 ### Viewing Posts

@@ -48,7 +48,7 @@ store = {
     comments: {
         posts: {
             <postId>: {
-                commentId: {
+                <commentId>: {
                     comment: <>,
                     User: {
                         id: <>,

@@ -1,3 +1,6 @@
+## DATABASE SCHEMA
+![](https://i.imgur.com/Ahag828.png)
+
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication

@@ -1,61 +1,106 @@
-```JS
+```LUA
 store = {
     session: {},
     posts: {
-        allPosts {
+        allPosts: [
             <postId>: {
                 id: <>,
-                authorId: <>,
+                userId: <>,
                 title: <>,
-                media: [
+                postType: <>,
+                text: <>,
+                notes: <>
+                Media: [
                     <mediaId>: {
                         id: <>,
                         postId: <>,
-                        contentType: <>,
-                        content: <>
+                        mediaType: <>,
+                        mediaUrl: <>
+                    }
+                ],
+                User: {
+                    id: <>,
+                    username: <>,
+                    profileImageUrl: <>,
+                    following: <>
+                }
+            }
+        ],
+        userPosts: [
+            <postId>: {
+                id: <>,
+                userId: <>,
+                title: <>,
+                postType: <>,
+                text: <>,
+                notes: <>
+                Media: [
+                    <mediaId>: {
+                        id: <>,
+                        postId: <>,
+                        mediaType: <>,
+                        mediaUrl: <>
                     }
                 ]
             }
-        },
-        singlePost {
-            id: <>,
-            authorId: <>,
-            title: <>,
-            media: [
-                <mediaId>: {
-                    id: <>,
-                    postId: <>,
-                    contentType: <>,
-                    content: <>
-                }
-            ]
-        }
+        ]
     },
     comments: {
-        post: {
-            <commentId>: {
-                id: <>,
-                postId: <>,
-                userId: <>,
-                comment: <>
+        posts: {
+            <postId>: {
+                commentId: {
+                    comment: <>,
+                    User: {
+                        id: <>,
+                        username: <>,
+                        profileImageUrl: <>,
+                        following: <>
+                    }
+                }
             }
         }
     },
     follows: {
-        user: {
+        followers: {
             <followId>: {
                 id: <>,
                 followerId: <>,
-                followingId: <>
+                userId: <>,
+                User: {
+                    id: <>,
+                    username: <>,
+                    profileImageUrl: <>,
+                    following: <>
+                }
+            }
+        },
+        following: {
+            <followId>: {
+                id: <>,
+                followerId: <>,
+                userId: <>,
+                User: {
+                    id: <>,
+                    username: <>,
+                    profileImageUrl: <>,
+                    following: <>
+                }
             }
         }
     },
     likes: {
-        post: {
-            <likeId>: {
-                id: <>,
-                userId: <>,
-                postId: <>
+        posts: {
+            <postId>: {
+                <likeId>: {
+                    id: <>,
+                    userId: <>,
+                    User: {
+                        id: <>,
+                        username: <>,
+                        profileImageUrl: <>,
+                        following: <>
+                    }
+                }
             }
         }
     }

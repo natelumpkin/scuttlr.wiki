@@ -152,10 +152,10 @@ user's information.
     {
       "first_name": "John",
       "last_name": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
+      "username": "max_capacity",
+      "email": "max@gmail.com",
       "password": "secret password",
-      "profile_image_url": "johnny.jpeg"
+      "profile_image_url": "https://www.johnny.jpeg"
     }
     ```
 
@@ -167,12 +167,12 @@ user's information.
 
     ```json
     {
-      "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
-      "token": ""
+      "email": "max@gmail.com",
+      "first_name": "John",
+      "id": 6,
+      "last_name": "Smith",
+      "profile_image_url": "https://www.johnny.jpeg",
+      "username": "max_capacity"
     }
     ```
 

@@ -249,7 +249,7 @@ Returns all the posts.
           "postType": "text",
           "title": "Superbowl Ads",
           "text": "They get worse every year.",
-          "notes": 12 (aggregate data query),
+          "notes": 12,
           "Media": [
             {
                "id": 1,
@@ -261,7 +261,7 @@ Returns all the posts.
              "id": 1,
              "username": "demo-user",
              "profileImageUrl": "pokemon.jpg",
-             "following": True (aggregate query?)
+             "following": true
           }
         }
       ]
@@ -293,7 +293,7 @@ Returns all the posts by followed users.
           "postType": "text",
           "title": "Superbowl Ads",
           "text": "They get worse every year.",
-          "notes": 12 (aggregate data query),
+          "notes": 12,
           "Media": [
             {
                "id": 1,
@@ -305,7 +305,7 @@ Returns all the posts by followed users.
              "id": 1,
              "username": "demo-user",
              "profileImageUrl": "pokemon.jpg",
-             "following": True (aggregate query?)
+             "following": true
           }
         }
       ]
@@ -337,7 +337,7 @@ Returns all the posts owned (created) by a particular user.
           "postType": "text",
           "title": "Superbowl Ads",
           "text": "They get worse every year.",
-          "notes": 12 (aggregate data query),
+          "notes": 12,
           "Media": [
             {
                "id": 1,
@@ -795,7 +795,7 @@ Return all the likes for a spot specified by id.
              "id": 1,
              "username": 1,
              "profileImageUrl": "pokemon.jpg",
-             "following": True
+             "following": true
           }
         }
       ],
@@ -981,7 +981,7 @@ Return all the followers for a user specified by id.
              "id": 1,
              "username": 1,
              "profileImageUrl": "pokemon.jpg",
-             "following": True
+             "following": true
           }
         }
       ],

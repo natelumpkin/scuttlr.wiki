@@ -868,10 +868,10 @@ Create and return a new like on a post specified by id.
 Delete an existing like.
 
 * Require Authentication: true
-* Require proper authorization: Like must belong to the current user
+* Require proper authorization: Must have already liked the post
 * Request
   * Method: DELETE
-  * URL: /likes/:likeId
+  * URL: /post/:postId/likes
   * Body: none
 
 * Successful Response
@@ -882,12 +882,24 @@ Delete an existing like.
 
     ```json
     {
-      "message": "Successfully deleted",
+      "message": "Like successfully removed from post <postId>",
       "statusCode": 200
     }
     ```
 
-* Error response: Couldn't find a Like with the specified id
+* Error response: User has not liked this post
+  * Status code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+  ```json
+    {
+      "message": "User does not have a like for this post",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Couldn't find a post with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -895,7 +907,7 @@ Delete an existing like.
 
     ```json
     {
-      "message": "Like couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
@@ -996,15 +1008,64 @@ Return all the followers for a user specified by id.
     }
     ```
 
+### Create a Follow
+
+Follow another user
+
+* Require authentication
+* Require proper authorization: User must be logged in
+* Request
+  * Method: POST
+  * URL: /users/:userId/follows
+  * Body: None
+
+* Successful Response
+ * Status code: 201
+ * Headers:
+  * Content-Type: application/json
+ * Body: 
+  ```json
+    {
+      "message": "User <currentId> successfully following user <userId>",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a user with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User <userId> couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Already following the current user
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User <currentUserId> is already following User <userId>",
+      "statusCode": 403
+    }
+    ```
+
 ### Delete a Follow
 
 Delete an existing follow.
 
 * Require Authentication: true
-* Require proper authorization: Only the follower can delete a follow.
+* Require proper authorization: Must be logged in, Only the current user can remove their follows
 * Request
   * Method: DELETE
-  * URL: /follows/:followId
+  * URL: /user/:userId/follows
   * Body: none
 
 * Successful Response
@@ -1020,7 +1081,7 @@ Delete an existing follow.
     }
     ```
 
-* Error response: Couldn't find a Follow with the specified id
+* Error response: Current user is not following specified user
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1028,7 +1089,7 @@ Delete an existing follow.
 
     ```json
     {
-      "message": "Follow ID couldn't be found",
+      "message": "User <currentUserId> is not following user <userId>",
       "statusCode": 404
     }
     ```

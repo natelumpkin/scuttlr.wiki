@@ -314,9 +314,9 @@ Returns all the posts by followed users.
     }
     ```
 
-### Get all Posts owned by the Current User
+### Get all Posts of a User
 
-Returns all the posts owned (created) by the current user.
+Returns all the posts owned (created) by a particular user.
 
 * Require Authentication: true
 * Request

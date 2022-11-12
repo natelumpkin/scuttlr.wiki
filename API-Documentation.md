@@ -934,14 +934,10 @@ Return all the followers for a user specified by id.
     {
       "Followers": [
         {
-	      "id": 1,
-	      "followerId": 1,
-          "User": {
-             "id": 1,
-             "username": 1,
-             "profileImageUrl": "pokemon.jpg",
-             "following": False
-          }
+          "id": 1,
+          "username": 1,
+          "profileImageUrl": "pokemon.jpg",
+          "following": False
         }
       ],
       "totalFollowers": 12

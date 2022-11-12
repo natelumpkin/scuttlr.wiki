@@ -47,7 +47,7 @@ Returns the information about the current user that is logged in.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /users/:userId
+  * URL: /auth
   * Body: none
 
 * Successful Response
@@ -62,7 +62,8 @@ Returns the information about the current user that is logged in.
       "firstName": "John",
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith"
+      "username": "JohnSmith",
+      "profile_image_url": "www.image.jpeg"
     }
     ```
 
@@ -74,7 +75,7 @@ information.
 * Require Authentication: false
 * Request
   * Method: POST
-  * URL: /users/login
+  * URL: /auth/login
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -86,23 +87,6 @@ information.
     }
     ```
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
-      "token": ""
-    }
-    ```
-
 * Error Response: Invalid credentials
   * Status Code: 401
   * Headers:
@@ -111,26 +95,44 @@ information.
 
     ```json
     {
-      "message": "Invalid credentials",
-      "statusCode": 401
+      "errors": [
+      "email : Email provided not found.",
+      "password : No such user exists.",
+      "password : Password was incorrect."
+      ]
     }
     ```
 
-* Error response: Body validation errors
-  * Status Code: 400
+* Successful Response
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "credential": "Email or username is required",
-        "password": "Password is required"
-      }
+      "email": "demo@aa.io",
+      "first_name": "demo",
+      "id": 1,
+      "last_name": "user",
+      "profile_image_url": null,
+      "username": "Demo"
     }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+    "errors": [
+        "email : This field is required.",
+        "password : This field is required."
+    ]
+}
     ```
 
 ### Sign Up a User
@@ -148,11 +150,12 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
-      "password": "secret password"
+      "password": "secret password",
+      "profile_image_url": "johnny.jpeg"
     }
     ```
 

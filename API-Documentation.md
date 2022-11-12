@@ -914,7 +914,7 @@ Delete an existing like.
 
 ## FOLLOWING
 
-### Get all Followers for a User based on the User's id
+### Get all followers of the Current User
 
 Return all the followers for a user specified by id.
 

@@ -585,7 +585,7 @@ Returns all the reviews that belong to a post specified by id.
           }
         }
       ],
-      totalComments: 12
+      "totalComments": 12
     }
     ```
 
@@ -1024,7 +1024,7 @@ Follow another user
  * Headers:
   * Content-Type: application/json
  * Body: 
-  ```json
+    ```json
     {
       "message": "User <currentId> successfully following user <userId>",
       "statusCode": 200
@@ -1141,3 +1141,4 @@ Create and return a new media entry on a post specified by id.
       "message": "Post couldn't be found",
       "statusCode": 404
     }
+    ```

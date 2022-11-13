@@ -437,8 +437,6 @@ Create and return a new media entry for a post specified by id.
 
     ```json
     {
-      "postId": 1,
-      "contentType": "video",
       "mediaUrl": "https://open.appacademy.io/learn/flask-with-react"
     }
     ```
@@ -453,7 +451,7 @@ Create and return a new media entry for a post specified by id.
     {
 	  "id": 1,
       "postId": 1,
-      "contentType": "video",
+      "mediaType": "video",
       "mediaUrl": "https://open.appacademy.io/learn/flask-with-react",
       "createdAt": "2021-11-19 20:39:36"
     }

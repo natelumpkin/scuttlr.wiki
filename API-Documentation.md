@@ -639,7 +639,7 @@ Create and return a new review for a post specified by id.
     ```json
     {
       "errors": {
-          "comment": "This field is required."
+        "comment": "This field is required."
       }
     }
     ```

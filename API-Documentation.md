@@ -126,9 +126,10 @@ information.
 
     ```json
     {
-    "errors": {
-        "email": "This field is required.",
-        "password": "This field is required."
+      "errors": {
+          "email": "This field is required.",
+          "password": "This field is required."
+      }
     }
     ```
 

@@ -141,7 +141,7 @@ user's information.
 * Require Authentication: false
 * Request
   * Method: POST
-  * URL: /users/signup
+  * URL: /auth/signup
   * Headers:
     * Content-Type: application/json
   * Body:

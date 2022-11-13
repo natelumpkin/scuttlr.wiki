@@ -1019,7 +1019,7 @@ Follow another user
     }
     ```
 
-* Error response: Users can't follow themsevles
+* Error response: Users can't follow themselves
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -1027,7 +1027,7 @@ Follow another user
 
     ```json
     {
-      "message": "Useres can't follow themsevles"
+      "message": "Users can't follow themselves"
     }
     ```
 

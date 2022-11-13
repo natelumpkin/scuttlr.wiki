@@ -95,7 +95,7 @@ information.
     {
       "errors": {
           "email": "Email provided not found.",
-          "password1": "Password was incorrect.",
+          "password": "Password was incorrect.",
           "password": "No such user exists."
       }
     }

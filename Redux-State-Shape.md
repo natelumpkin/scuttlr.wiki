@@ -62,29 +62,19 @@ store = {
     },
     follows: {
         followers: {
-            <followId>: {
+            <userId>: {
                 id: <>,
-                followerId: <>,
-                userId: <>,
-                User: {
-                    id: <>,
-                    username: <>,
-                    profileImageUrl: <>,
-                    following: <>
-                }
+                username: <>,
+                profileImageUrl: <>,
+                following: <>
             }
-        },
+        }
         following: {
-            <followId>: {
+            <userId>: {
                 id: <>,
-                followerId: <>,
-                userId: <>,
-                User: {
-                    id: <>,
-                    username: <>,
-                    profileImageUrl: <>,
-                    following: <>
-                }
+                username: <>,
+                profileImageUrl: <>,
+                following: <>
             }
         }
     },

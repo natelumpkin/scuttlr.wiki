@@ -403,9 +403,9 @@ Creates and returns a new spot.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-          "postType": "This field is required.",
-          "text": "Field must be between 1 and 1000 characters long.",
-          "title": "Field must be between 1 and 100 characters long."
+	      "postType": "This field is required.",
+	      "text": "Field must be between 1 and 1000 characters long.",
+	      "title": "Field must be between 1 and 100 characters long."
        } 
     }
     ```

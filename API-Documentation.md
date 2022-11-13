@@ -16,8 +16,7 @@ All endpoints that require a current user to be logged in.
 
     ```json
     {
-      "message": "Authentication required",
-      "statusCode": 401
+      "errors": ["Unauthorized"],
     }
     ```
 
@@ -35,8 +34,7 @@ correct role(s) or permission(s).
 
     ```json
     {
-      "message": "Forbidden",
-      "statusCode": 403
+      "message": "Current user does not have <action> rights",
     }
     ```
 
@@ -63,7 +61,7 @@ Returns the information about the current user that is logged in.
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
-      "profile_image_url": "www.image.jpeg"
+      "profileImageUrl": "www.image.jpeg"
     }
     ```
 
@@ -82,7 +80,7 @@ information.
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
+      "email": "john.smith@gmail.com",
       "password": "secret password"
     }
     ```
@@ -95,11 +93,11 @@ information.
 
     ```json
     {
-      "errors": [
-      "email : Email provided not found.",
-      "password : No such user exists.",
-      "password : Password was incorrect."
-      ]
+      "errors": {
+          "email": "Email provided not found.",
+          "password": "Password was incorrect.",
+          "password": "No such user exists."
+      }
     }
     ```
 
@@ -112,10 +110,10 @@ information.
     ```json
     {
       "email": "demo@aa.io",
-      "first_name": "demo",
+      "firstName": "demo",
       "id": 1,
-      "last_name": "user",
-      "profile_image_url": null,
+      "lastName": "user",
+      "profileImageUrl": null,
       "username": "Demo"
     }
     ```
@@ -128,10 +126,10 @@ information.
 
     ```json
     {
-    "errors": [
-        "email : This field is required.",
-        "password : This field is required."
-    ]
+    "errors": {
+        "email": "This field is required.",
+        "password": "This field is required."
+    }
 }
     ```
 
@@ -150,12 +148,12 @@ user's information.
 
     ```json
     {
-      "first_name": "John",
-      "last_name": "Smith",
+      "firstName": "John",
+      "lastName": "Smith",
       "username": "max_capacity",
       "email": "max@gmail.com",
       "password": "secret password",
-      "profile_image_url": "https://www.johnny.jpeg"
+      "profileImageUrl": "https://www.johnny.jpeg"
     }
     ```
 
@@ -168,10 +166,10 @@ user's information.
     ```json
     {
       "email": "max@gmail.com",
-      "first_name": "John",
+      "firstName": "John",
       "id": 6,
-      "last_name": "Smith",
-      "profile_image_url": "https://www.johnny.jpeg",
+      "lastName": "Smith",
+      "profileImageUrl": "https://www.johnny.jpeg",
       "username": "max_capacity"
     }
     ```
@@ -184,10 +182,10 @@ user's information.
 
     ```json
     {
-    "errors": [
-        "email : Email address is already in use."
-    ]
-}
+      "errors": {
+          "email": "Email address is already in use."
+      }
+	}
     ```
 
 * Error response: User already exists with the specified username
@@ -198,10 +196,10 @@ user's information.
 
     ```json
     {
-    "errors": [
-        "username : Username is already in use."
-    ]
-}
+      "errors": {
+          "username": "Username address is already in use."
+      }
+	}
     ```
 
 * Error response: Body validation errors
@@ -212,14 +210,14 @@ user's information.
 
     ```json
     {
-    "errors": [
-        "username : This field is required.",
-        "first_name : This field is required.",
-        "last_name : This field is required.",
-        "email : This field is required.",
-        "password : This field is required."
-    ]
-}
+	  "errors": {
+          "username": "This field is required.",
+          "firstName": "This field is required.",
+          "lastName": "This field is required.",
+          "email": "This field is required.",
+          "password": "This field is required."
+	  }
+	}
     ```
 
 ## POSTS
@@ -405,8 +403,10 @@ Creates and returns a new spot.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "postType": "Post type is required"
-      }
+          "postType": "This field is required.",
+          "text": "Field must be between 1 and 1000 characters long.",
+          "title": "Field must be between 1 and 100 characters long."
+       } 
     }
     ```
 
@@ -456,7 +456,6 @@ Create and return a new media entry for a post specified by id.
     ```json
     {
       "message": "Post couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -475,7 +474,7 @@ Updates and returns an existing post.
 
     ```json
     {
-      "userId": 1,
+      "postType": "video", ~~~(DO WE NEED THIS???)~~~
       "title": "How to Use Flask Without React",
       "text": "In 24 short weeks"
     }
@@ -507,7 +506,6 @@ Updates and returns an existing post.
     ```json
     {
       "message": "Post couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -531,7 +529,6 @@ Deletes an existing post.
     ```json
     {
       "message": "Successfully deleted",
-      "statusCode": 200
     }
     ```
 
@@ -544,7 +541,6 @@ Deletes an existing post.
     ```json
     {
       "message": "Post couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -596,7 +592,6 @@ Returns all the reviews that belong to a post specified by id.
     ```json
     {
       "message": "Post couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -642,13 +637,11 @@ Create and return a new review for a post specified by id.
   * Body:
 
     ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "comment": "Comment text is required"
-      }
-    }
+	{
+	  "errors": {
+	      "comment": "This field is required."
+	  }
+	}
     ```
 
 * Error response: Couldn't find a Post with the specified id
@@ -659,8 +652,7 @@ Create and return a new review for a post specified by id.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+      "message": "Post couldn't be found"
     }
     ```
 
@@ -679,7 +671,7 @@ Update and return an existing comment.
 
     ```json
     {
-      "comment": "This was a terrible post!",
+      "comment": "This was a terrible post!"
     }
     ```
 
@@ -708,10 +700,8 @@ Update and return an existing comment.
 
     ```json
     {
-      "message": "Validation error",
-      "statusCode": 400,
       "errors": {
-        "review": "Comment text is required"
+          "comment": "This field is required"
       }
     }
     ```
@@ -725,7 +715,6 @@ Update and return an existing comment.
     ```json
     {
       "message": "Comment couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -749,7 +738,6 @@ Delete an existing comment.
     ```json
     {
       "message": "Successfully deleted",
-      "statusCode": 200
     }
     ```
 
@@ -762,7 +750,6 @@ Delete an existing comment.
     ```json
     {
       "message": "Comment couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -786,20 +773,15 @@ Return all the likes for a spot specified by id.
 
     ```json
     {
-      "likes": [
+      "Likes": [
         {
 	      "id": 1,
-	      "userId": 1,
-          "postId": 1,
-          "User": {
-             "id": 1,
-             "username": 1,
-             "profileImageUrl": "pokemon.jpg",
-             "following": true
-          }
+	      "username": "Demo",
+          "profileImageUrl": "super-cool-picture.jpg",
+          "following": true
         }
       ],
-      "totalLikes": 12
+      "totalLikes": 1
     }
     ```
 
@@ -812,7 +794,6 @@ Return all the likes for a spot specified by id.
     ```json
     {
       "message": "Post couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -825,13 +806,7 @@ Create and return a new like on a post specified by id.
 * Request
   * Method: POST
   * URL: /posts/:postId/likes
-  * Body:
-
-    ```json
-    {
-      "postId": 1
-    }
-    ```
+  * Body: None
 
 * Successful Response
   * Status Code: 200
@@ -841,10 +816,7 @@ Create and return a new like on a post specified by id.
 
     ```json
     {
-      "id": 1,
-	  "userId": 1,
-      "postId": 1,
-      "createdAt": "2021-11-19 20:39:36"
+      "message": "Post 2 successfully liked by User 1"
     }
     ```
 
@@ -856,8 +828,19 @@ Create and return a new like on a post specified by id.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+      "message": "Post couldn't be found"
+    }
+    ```
+
+* Error response: Current user has already liked this post
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Current user has already liked this post"
     }
     ```
 
@@ -880,8 +863,7 @@ Delete an existing like.
 
     ```json
     {
-      "message": "Like successfully removed from post <postId>",
-      "statusCode": 200
+      "message": "Like successfully removed from post <postId>"
     }
     ```
 
@@ -892,8 +874,7 @@ Delete an existing like.
   * Body:
   ```json
     {
-      "message": "User does not have a like for this post",
-      "statusCode": 404
+      "message": "Current user does not have a like for this post"
     }
     ```
 
@@ -905,8 +886,7 @@ Delete an existing like.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+      "message": "Post couldn't be found"
     }
     ```
 
@@ -935,10 +915,10 @@ Return all the followers for a user specified by id.
           "id": 1,
           "username": 1,
           "profileImageUrl": "pokemon.jpg",
-          "following": False
+          "following": false
         }
       ],
-      "totalFollowers": 12
+      "totalFollowers": 1
     }
     ```
 
@@ -950,8 +930,7 @@ Return all the followers for a user specified by id.
 
     ```json
     {
-      "message": "User couldn't be found",
-      "statusCode": 404
+      "message": "User couldn't be found"
     }
     ```
 
@@ -976,16 +955,12 @@ Return all the followers for a user specified by id.
       "Following": [
         {
 	      "id": 1,
-	      "userId": 1,
-          "User": {
-             "id": 1,
-             "username": 1,
-             "profileImageUrl": "pokemon.jpg",
-             "following": true
-          }
+	      "username": "Demo",
+	      "profileImageUrl": "super-cool-picture.jpg",
+	      "following": true
         }
       ],
-      "totalFollowing": 12
+      "totalFollowing": 1
     }
     ```
 
@@ -998,7 +973,6 @@ Return all the followers for a user specified by id.
     ```json
     {
       "message": "User couldn't be found",
-      "statusCode": 404
     }
     ```
 
@@ -1010,7 +984,7 @@ Follow another user
 * Require proper authorization: User must be logged in
 * Request
   * Method: POST
-  * URL: /users/:userId/follows
+  * URL: /users/:userId/followers
   * Body: None
 
 * Successful Response
@@ -1020,8 +994,7 @@ Follow another user
  * Body: 
     ```json
     {
-      "message": "User <currentId> successfully following user <userId>",
-      "statusCode": 200
+      "message": "User <currentId> has successfully followed user <userId>"
     }
     ```
 
@@ -1033,8 +1006,19 @@ Follow another user
 
     ```json
     {
-      "message": "User <userId> couldn't be found",
-      "statusCode": 404
+      "message": "User couldn't be found"
+    }
+    ```
+
+* Error response: Users can't follow themsevles
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Useres can't follow themsevles"
     }
     ```
 
@@ -1046,8 +1030,7 @@ Follow another user
 
     ```json
     {
-      "message": "User <currentUserId> is already following User <userId>",
-      "statusCode": 403
+      "message": "User <currentUserId> is already following user <userId>"
     }
     ```
 
@@ -1059,7 +1042,7 @@ Delete an existing follow.
 * Require proper authorization: Must be logged in, Only the current user can remove their follows
 * Request
   * Method: DELETE
-  * URL: /user/:userId/follows
+  * URL: /user/:userId/followers
   * Body: none
 
 * Successful Response
@@ -1076,6 +1059,18 @@ Delete an existing follow.
     ```
 
 * Error response: Current user is not following specified user
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User <currentUserId> isn't following user <userId>"
+    }
+    ```
+
+* Error response: Couldn't find a user with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1083,7 +1078,6 @@ Delete an existing follow.
 
     ```json
     {
-      "message": "User <currentUserId> is not following user <userId>",
-      "statusCode": 404
+      "message": "User couldn't be found"
     }
     ```

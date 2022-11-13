@@ -637,11 +637,11 @@ Create and return a new review for a post specified by id.
   * Body:
 
     ```json
-	{
-	  "errors": {
-	      "comment": "This field is required."
-	  }
-	}
+    {
+      "errors": {
+          "comment": "This field is required."
+      }
+    }
     ```
 
 * Error response: Couldn't find a Post with the specified id

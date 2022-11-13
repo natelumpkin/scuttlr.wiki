@@ -1045,7 +1045,7 @@ Follow another user
 
 ### Delete a Follow
 
-Delete an existing follow.
+Delete session user from a user's follower list.
 
 * Require Authentication: true
 * Require proper authorization: Must be logged in, Only the current user can remove their follows

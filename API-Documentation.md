@@ -379,7 +379,6 @@ Creates and returns a new spot.
 
     ```json
     {
-      "userId": 1,
       "postType": "video",
       "title": "How to Use Flask With React",
       "text": "In 24 short weeks"

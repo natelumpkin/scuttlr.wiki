@@ -268,9 +268,9 @@ Returns all the posts.
 
 ### Get all Posts of Followed Users
 
-Returns all the posts by followed users.
+Returns all the posts by users the current user is following, as well as their own posts.
 
-* Require Authentication: false
+* Require Authentication: True
 * Request
   * Method: GET
   * URL: /posts/following

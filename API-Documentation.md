@@ -484,7 +484,6 @@ Updates and returns an existing post.
 
     ```json
     {
-      "postType": "video", ~~~(DO WE NEED THIS???)~~~
       "title": "How to Use Flask Without React",
       "text": "In 24 short weeks"
     }
@@ -498,8 +497,9 @@ Updates and returns an existing post.
 
     ```json
     {
-	  "id": 1,
+      "id": 1,
       "userId": 1,
+      "postType": "video",
       "title": "How to Use Flask Without React",
       "text": "In 24 short weeks",
       "createdAt": "2021-11-19 20:39:36",

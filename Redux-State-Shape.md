@@ -91,14 +91,11 @@ store = {
     likes: {
         posts: {
             <postId>: {
-                <likeId>: {
-                    id: <>,
-                    userId: <>,
-                    User: {
-                        id: <>,
-                        username: <>,
-                        profileImageUrl: <>,
-                        following: <>
+                <userId>: {
+                      id: <>,
+                      username: <>,
+                      profileImageUrl: <>,
+                      following: <>
                     }
                 }
             }

@@ -372,7 +372,7 @@ Creates and returns a new spot.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /posts
+  * URL: /posts/
   * Headers:
     * Content-Type: application/json
   * Body:

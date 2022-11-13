@@ -353,6 +353,18 @@ Returns all the posts owned (created) by a particular user.
     }
     ```
 
+* Error response: Couldn't find a User with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User couldn't be found",
+    }
+    ```
+
 ### Create a Post
 
 Creates and returns a new spot.

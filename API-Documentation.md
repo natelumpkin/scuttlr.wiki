@@ -130,7 +130,6 @@ information.
         "email": "This field is required.",
         "password": "This field is required."
     }
-}
     ```
 
 ### Sign Up a User
